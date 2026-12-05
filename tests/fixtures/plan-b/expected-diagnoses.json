@@ -1,0 +1,34 @@
+{
+  "diagnoses": [
+    {
+      "fallback": "check the credential or the region limit; switch to a tool without that restriction",
+      "id": "f1",
+      "layer": "auth or region",
+      "retry_same_call": false
+    },
+    {
+      "fallback": "open a new session and brief it from the one-brief; do not try to resume the dead session",
+      "id": "f2",
+      "layer": "agent session",
+      "retry_same_call": false
+    },
+    {
+      "fallback": "wait and back off; switch to another agent; do not retry",
+      "id": "f3",
+      "layer": "quota",
+      "retry_same_call": false
+    },
+    {
+      "fallback": "check the session's real output and files first; the status may be wrong",
+      "id": "f4",
+      "layer": "bridge",
+      "retry_same_call": false
+    },
+    {
+      "fallback": "retry once after a short wait; if it fails again, switch transport",
+      "id": "f5",
+      "layer": "network",
+      "retry_same_call": "once after a short wait"
+    }
+  ]
+}
